@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Звонилка — комнаты с аудиозвонками</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-root">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-logo">📞</span>
+          <div class="brand-text">
+            <h1>Звонилка</h1>
+            <p>Комнатные аудиозвонки через ваш сервер</p>
+          </div>
+        </div>
+        <div class="header-status">
+          <span
+            id="wsStatusDot"
+            class="status-dot status-dot--disconnected"
+          ></span>
+          <span id="wsStatusText">WebSocket: оффлайн</span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="card card-left">
+          <h2>Подключение к комнате</h2>
+          <div class="field-group">
+            <label for="displayName">Ваше имя</label>
+            <input
+              id="displayName"
+              type="text"
+              placeholder="Например, Дмитрий"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="roomId">ID комнаты</label>
+            <input
+              id="roomId"
+              type="text"
+              placeholder="Например, team-chat"
+            />
+          </div>
+
+          <div class="button-row">
+            <button id="joinBtn" class="primary-btn">Войти в комнату</button>
+            <button id="leaveBtn" class="danger-btn" disabled>
+              Выйти
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <button id="muteBtn" class="secondary-btn" disabled>
+              Отключить микрофон
+            </button>
+          </div>
+
+          <div class="hint">
+            <p>
+              Откройте приложение на нескольких компьютерах, введите одинаковый
+              ID комнаты и нажмите «Войти». Все участники будут слышать друг
+              друга.
+            </p>
+          </div>
+
+          <h3>Участники</h3>
+          <ul id="peersList" class="peers-list"></ul>
+        </section>
+
+        <section class="card card-right">
+          <h2>Информация о звонке</h2>
+          <div class="status-block">
+            <div class="status-row">
+              <span class="status-label">Вы:</span>
+              <span id="selfLabel">не в комнате</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">Комната:</span>
+              <span id="roomLabel">—</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">Соединения:</span>
+              <span id="connectionsCount">0</span>
+            </div>
+          </div>
+
+          <h3>Журнал событий</h3>
+          <div id="log" class="log"></div>
+        </section>
+      </main>
+
+      <div id="audioContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
